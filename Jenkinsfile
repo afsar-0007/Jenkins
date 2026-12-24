@@ -1,3 +1,4 @@
+```groovy
 pipeline {
 
     agent any
@@ -8,15 +9,15 @@ pipeline {
             steps {
                 echo 'Starting Build Process...'
                 echo 'Building the application...'
-                sh 'echo Build Completed Successfully'
+                bat 'echo Build Completed Successfully'
             }
         }
 
         stage('Test') {
             steps {
                 echo 'Starting Testing Process...'
-                sh 'echo Running Tests...'
-                sh 'echo All Tests Passed'
+                bat 'echo Running Tests...'
+                bat 'echo All Tests Passed'
             }
         }
 
@@ -28,6 +29,7 @@ pipeline {
     }
 
     post {
+
         success {
             echo 'Pipeline Executed Successfully!'
         }
@@ -41,3 +43,4 @@ pipeline {
         }
     }
 }
+```
